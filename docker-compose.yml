@@ -88,7 +88,7 @@ services:
       context: .
       dockerfile: services/ai-api/Dockerfile
       args:
-        INSTALL_HF_INFERENCE: ${INSTALL_HF_INFERENCE:-false}
+        INSTALL_HF_INFERENCE: ${INSTALL_HF_INFERENCE:-true}
     restart: unless-stopped
     environment:
       APP_ENV: ${APP_ENV:-development}

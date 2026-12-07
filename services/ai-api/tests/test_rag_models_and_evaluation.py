@@ -50,7 +50,10 @@ class _FakeEmbedder(SentenceTransformerEmbedder):
         return self.encoder
 
 
-def test_cached_model_loads_without_network(monkeypatch: pytest.MonkeyPatch, tmp_path) -> None:
+def test_partial_model_cache_allows_missing_weights_to_download(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path,
+) -> None:
     cached_config = tmp_path / "config.json"
     cached_config.write_text("{}", encoding="utf-8")
 
@@ -78,7 +81,7 @@ def test_cached_model_loads_without_network(monkeypatch: pytest.MonkeyPatch, tmp
     )
     embedder._load_model()
 
-    assert loads == [{"device": "cpu", "local_files_only": True}]
+    assert loads == [{"device": "cpu", "local_files_only": False}]
 
 
 def test_uncached_model_loads_online(monkeypatch: pytest.MonkeyPatch) -> None:

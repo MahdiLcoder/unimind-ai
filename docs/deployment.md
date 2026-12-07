@@ -40,10 +40,12 @@ service. Ollama/model downloading and CPU inference are opt-in:
 docker compose --profile inference up --build -d
 ```
 
-The application does not require the Ollama model merely to start. Hugging Face
-inference is separately opt-in via `INSTALL_HF_INFERENCE=true`; this adds CPU
-PyTorch and model downloads on first use and is not part of CI or the default
-image.
+The application does not require the Ollama model merely to start. The local
+Compose API image includes Hugging Face inference dependencies because document
+upload and search require them; model weights download on first use. This adds
+CPU PyTorch to the image and requires outbound access to Hugging Face on first
+use. Set `INSTALL_HF_INFERENCE=false` to build a smaller image, but document
+upload and search will return 503.
 
 ## Production Docker Compose
 

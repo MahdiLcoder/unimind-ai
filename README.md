@@ -179,22 +179,27 @@ docker compose down
 
 Postgres and Redis are available locally on ports `5432` and `6379` by default. Override host ports with `POSTGRES_HOST_PORT`, `REDIS_HOST_PORT`, and `WEB_HOST_PORT` in `.env`.
 
-### Optional local inference
+### Local inference
 
-The default Compose startup does not download model weights:
+The local API image includes the Hugging Face inference dependencies required
+for document upload and search. Model weights are downloaded on first use, so
+the first upload requires outbound access to Hugging Face and may take longer.
+The default Compose startup does not start Ollama or download its model:
 
 ```bash
 docker compose --profile inference up --build
 ```
 
-This starts Ollama and pulls `qwen2.5:3b` by default. For local Hugging Face embeddings and reranking, set:
+This starts Ollama and pulls `qwen2.5:3b` by default. To build a smaller API
+image without local Hugging Face inference, set:
 
 ```dotenv
-INSTALL_HF_INFERENCE=true
-HF_RERANKER_ENABLED=true
+INSTALL_HF_INFERENCE=false
 ```
 
-Then rebuild the API image. Model caches and Ollama data are stored in named Docker volumes.
+Then rebuild the API image. Document upload and search will return 503 without
+the inference dependencies. Model caches and Ollama data are stored in named
+Docker volumes.
 
 ## Local development
 

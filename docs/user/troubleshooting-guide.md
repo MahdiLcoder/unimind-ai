@@ -26,10 +26,27 @@ Confirm a supported extension and MIME signature, non-empty extracted text,
 readable PDF, and a valid course scope. Scanned PDFs without OCR text are
 rejected.
 
-## Search or generation is 503
+## Document upload or search is 503
 
-Confirm optional inference dependencies, Hugging Face model availability, and
-the Ollama endpoint/model. Installation does not download model weights.
+The API image needs Hugging Face inference dependencies to create document/query
+embeddings. Local Compose builds include them by default. If you have an older
+image or explicitly set `INSTALL_HF_INFERENCE=false` in `.env`, enable them and
+rebuild the API:
+
+```bash
+docker compose up --build -d ai-api
+```
+
+For a locally run API, install the inference dependency group with
+`uv sync --frozen --group inference`. Hugging Face model weights download on
+first use, so allow outbound access to Hugging Face or pre-populate the model
+cache. The Compose `inference` profile enables Ollama; it does not install the
+Hugging Face embedding dependencies.
+
+## Generation is 503
+
+Confirm the Ollama endpoint/model is reachable. Installing inference
+dependencies does not download Hugging Face model weights.
 
 ## Agent run fails or retries
 

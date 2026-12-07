@@ -6,7 +6,6 @@ import math
 import time
 from collections import OrderedDict
 from collections.abc import Sequence
-from pathlib import Path
 from threading import Lock
 from typing import Protocol, cast
 
@@ -162,27 +161,11 @@ class SentenceTransformerEmbedder:
                 "Install the 'inference' dependency group to load Hugging Face models"
             ) from exc
 
-        local_files_only = _model_is_cached(self.model_id)
         return cast(
             _SentenceTransformerModel,
             SentenceTransformer(
                 self.model_id,
                 device=self.config.device,
-                local_files_only=local_files_only,
+                local_files_only=False,
             ),
         )
-
-
-def _model_is_cached(model_id: str) -> bool:
-    """Return True when the model files are already in the local HF cache."""
-    try:
-        from huggingface_hub import try_to_load_from_cache
-    except ImportError:
-        return False
-    try:
-        cached = try_to_load_from_cache(repo_id=model_id, filename="config.json")
-    except Exception:
-        return False
-    if cached is None:
-        return False
-    return Path(cached).is_file()
